@@ -1,5 +1,5 @@
 /* رِفقة — service worker: offline shell + cached mushaf text + cached audio */
-const VER = 'hifz-v3';
+const VER = 'hifz-v5';
 const SHELL = [
   './', './index.html', './app.css', './manifest.webmanifest',
   './js/app.js', './js/store.js', './js/quran.js', './js/tajweed.js', './js/dom.js',
@@ -50,23 +50,23 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // App shell: network-first with cache fallback, navigation falls back to cached index
+  // App shell: serve from cache instantly, refresh in the background (stale-while-revalidate)
   if (url.origin === location.origin) {
     e.respondWith((async () => {
       const c = await caches.open(VER);
-      try {
-        const fresh = await fetch(req);
+      const hit = await c.match(req, { ignoreSearch: true });
+      const net = fetch(req).then((fresh) => {
         if (fresh && fresh.ok) c.put(req, fresh.clone()).catch(() => {});
         return fresh;
-      } catch (err) {
-        const hit = await c.match(req, { ignoreSearch: true });
-        if (hit) return hit;
-        if (req.mode === 'navigate') {
-          const idx = await c.match('./index.html');
-          if (idx) return idx;
-        }
-        throw err;
+      }).catch(() => null);
+      if (hit) { e.waitUntil(net); return hit; }
+      const fresh = await net;
+      if (fresh) return fresh;
+      if (req.mode === 'navigate') {
+        const idx = await c.match('./index.html');
+        if (idx) return idx;
       }
+      return Response.error();
     })());
   }
 });

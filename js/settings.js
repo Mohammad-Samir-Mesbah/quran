@@ -47,7 +47,7 @@ export function renderSettings() {
     <button class="btn block" type="button" id="dlAll" style="margin-bottom:8px">⬇ نزّل المصحف كامل للأوفلاين</button>
     <div class="btn-row">
       <button class="btn small" type="button" id="shareBtn" style="flex:1">شارك التطبيق</button>
-      <button class="btn small" type="button" id="installBtn" style="flex:1" hidden>ثبّت على الشاشة</button>
+      <button class="btn small" type="button" id="installBtn" style="flex:1" ${installReady() ? '' : 'hidden'}>ثبّت على الشاشة</button>
     </div>
     <div class="btn-row" style="margin-top:8px">
       <button class="btn small ghost" type="button" id="exportBtn" style="flex:1">صدّر سجلي</button>
@@ -134,6 +134,7 @@ export function applyBodyFlags() {
 }
 
 let installEvt = null;
+export function installReady() { return !!installEvt; }
 export function captureInstall(ev) {
   installEvt = ev;
   const b = $('#installBtn');

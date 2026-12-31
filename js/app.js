@@ -22,6 +22,10 @@ async function boot() {
   registerView('settings', { render: renderSettings, bind: bindSettings });
 
   $$('.tab').forEach((t) => t.addEventListener('click', () => go(t.dataset.tab, {})));
+  window.addEventListener('hashchange', () => {
+    const [t, arg] = (location.hash || '').replace('#', '').split('/');
+    if (['today', 'mushaf', 'tasmi3', 'progress', 'settings'].includes(t)) go(t, arg ? { s: +arg } : {});
+  });
 
   window.__closeSheet = closeSheet;
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
