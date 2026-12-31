@@ -1,5 +1,5 @@
 /* رِفقة — service worker: offline shell + cached mushaf text + cached audio */
-const VER = 'hifz-v9';
+const VER = 'hifz-v10';
 const SHELL = [
   './', './index.html', './app.css', './manifest.webmanifest',
   './js/app.js', './js/store.js', './js/quran.js', './js/tajweed.js', './js/dom.js',
