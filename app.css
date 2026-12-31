@@ -295,8 +295,11 @@ select{appearance:none;padding-inline-end:26px;background-image:linear-gradient(
 .rule-how{margin:0 0 11px;font-size:12.5px;line-height:1.9;color:var(--muted)}
 .rule-how b{color:var(--gold2);font-weight:600}
 .rule-ex{display:flex;flex-direction:column;gap:7px}
-.ex{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-align:right;width:100%}
-.ex:active{background:rgba(220,187,112,.10)}
+.ex{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-align:right;width:100%}
+.ex-main{flex:1;display:flex;align-items:baseline;gap:8px;text-align:right;min-width:0;padding:2px 0}
+.ex-main:active{opacity:.7}
+.ex-play{width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);color:var(--gold2);font-size:11px;display:grid;place-items:center}
+.ex-play.on{background:rgba(220,187,112,.20);border-color:var(--gold)}
 .ex-w{font-size:15px;font-weight:700;color:var(--gold2)}
 .ex-r{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
 .ex-n{font-size:11px;color:var(--muted);width:100%}

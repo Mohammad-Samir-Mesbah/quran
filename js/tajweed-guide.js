@@ -1,6 +1,6 @@
 // رِفقة — دليل أحكام التجويد: التعريف، الأداء، وأمثلة من المصحف
 // code يشير إلى رمز الحكم في تلوين النص (tajweed.js) عندما يكون له لون.
-import { go, esc, $ } from './dom.js';
+import { go, esc, $, playAyah } from './dom.js';
 import { surahInfo } from './quran.js';
 import { arNum } from './store.js';
 import { RULES } from './tajweed.js';
@@ -211,11 +211,14 @@ export const GROUPS = [
 /* ---------------- the view ---------------- */
 function exampleBtn(e) {
   const ref = `${surahInfo(e.s).name} ${arNum(e.a)}`;
-  return `<button class="ex" type="button" data-ex-s="${e.s}" data-ex-a="${e.a}">
-    <span class="ex-w">${esc(e.w)}</span>
-    <span class="ex-r">${esc(ref)}</span>
+  return `<div class="ex">
+    <button class="ex-main" type="button" data-ex-s="${e.s}" data-ex-a="${e.a}">
+      <span class="ex-w">${esc(e.w)}</span>
+      <span class="ex-r">${esc(ref)}</span>
+    </button>
+    <button class="ex-play" type="button" data-play-s="${e.s}" data-play-a="${e.a}" aria-label="اسمع الآية">▶</button>
     ${e.note ? `<span class="ex-n">${esc(e.note)}</span>` : ''}
-  </button>`;
+  </div>`;
 }
 
 export function renderTajweed() {
@@ -250,6 +253,13 @@ export function renderTajweed() {
 
 export function bindTajweed() {
   $('#view').addEventListener('click', (e) => {
+    const play = e.target.closest('[data-play-s]');
+    if (play) {
+      playAyah(+play.dataset.playS, +play.dataset.playA);
+      play.classList.add('on');
+      setTimeout(() => play.classList.remove('on'), 1200);
+      return;
+    }
     const b = e.target.closest('[data-ex-s]');
     if (!b) return;
     go('mushaf', { s: +b.dataset.exS, a: +b.dataset.exA });
