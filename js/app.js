@@ -6,6 +6,7 @@ import { renderToday, bindToday, renderProgress, bindProgress } from './ui.js';
 import { renderMushafList, bindMushafList, renderSurah, bindSurah } from './mushaf.js';
 import { renderTasmi3, bindTasmi3 } from './tasmi3.js';
 import { renderSettings, bindSettings, applyBodyFlags, captureInstall } from './settings.js';
+import { renderTajweed, bindTajweed } from './tajweed-guide.js';
 
 async function boot() {
   loadState();
@@ -17,6 +18,7 @@ async function boot() {
     render: (p) => (p && p.s ? renderSurah(p) : renderMushafList()),
     bind: (p) => (p && p.s ? bindSurah(p) : bindMushafList())
   });
+  registerView('tajweed', { render: renderTajweed, bind: bindTajweed });
   registerView('tasmi3', { render: renderTasmi3, bind: bindTasmi3 });
   registerView('progress', { render: renderProgress, bind: bindProgress });
   registerView('settings', { render: renderSettings, bind: bindSettings });
@@ -24,19 +26,20 @@ async function boot() {
   $$('.tab').forEach((t) => t.addEventListener('click', () => go(t.dataset.tab, {})));
   window.addEventListener('hashchange', () => {
     const [t, arg] = (location.hash || '').replace('#', '').split('/');
-    if (['today', 'mushaf', 'tasmi3', 'progress', 'settings'].includes(t)) go(t, arg ? { s: +arg } : {});
+    if (TABS.includes(t)) go(t, arg ? { s: +arg } : {});
   });
 
   window.__closeSheet = closeSheet;
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
 
-  const startTab = ['today', 'mushaf', 'tasmi3', 'progress', 'settings'].includes(state.settings.lastTab)
+  const TABS = ['today', 'mushaf', 'tajweed', 'tasmi3', 'progress', 'settings'];
+  const startTab = TABS.includes(state.settings.lastTab)
     ? state.settings.lastTab : 'today';
   const q0 = location.search;
   if (q0.includes('seed=1') && !state.sessions.length) { seedDemo(); }
   const hash = (location.hash || '').replace('#', '');
   const [hTab, hArg] = hash.split('/');
-  const tab = ['today', 'mushaf', 'tasmi3', 'progress', 'settings'].includes(hTab) ? hTab : startTab;
+  const tab = TABS.includes(hTab) ? hTab : startTab;
   await go(tab, hArg ? { s: +hArg } : {});
 
   const q = location.search;

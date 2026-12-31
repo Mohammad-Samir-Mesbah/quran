@@ -74,7 +74,7 @@ export async function renderSurah({ s }) {
     <p class="tiny" style="text-align:center;margin-top:14px">اضغط على أي آية للاستماع أو التسميع أو بدء الحفظ منها.</p>`;
 }
 
-export function bindSurah({ s }) {
+export function bindSurah({ s, a }) {
   const body = $('#mushafBody');
   if (!body) return;
 
@@ -82,14 +82,18 @@ export function bindSurah({ s }) {
     playRange({ s, a1: 1, a2: countOf(s) });
     toast('بسمع السورة…');
   });
-  $('#surahLegend')?.addEventListener('click', () => {
-    openSheet(`<h3>أحكام التجويد</h3><p class="sub">الألوان دي على حروف النص نفسه</p>
-      <div class="legend">${fullLegendHTML()}</div>
-      <p class="tiny" style="margin-top:12px">الألوان بتوريك مكان الحكم. تصحيح التجويد بالسماع مش متاح في التطبيق — التسميع بيتحقق من الكلمات الناقصة والغلط.</p>
-      <button class="btn block" type="button" onclick="window.__closeSheet()">تمام</button>`);
-  });
+  $('#surahLegend')?.addEventListener('click', () => go('tajweed', {}));
   $('#prevSurah')?.addEventListener('click', () => go('mushaf', { s: s - 1 }));
   $('#nextSurah')?.addEventListener('click', () => go('mushaf', { s: s + 1 }));
+
+  if (a) {
+    const target = body.querySelector(`.ayah[data-a="${a}"]`);
+    if (target) {
+      body.querySelectorAll('.ayah.sel').forEach((x) => x.classList.remove('sel'));
+      target.classList.add('sel', 'flash');
+      setTimeout(() => target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 80);
+    }
+  }
 
   body.addEventListener('click', (e) => {
     const el = e.target.closest('.ayah');

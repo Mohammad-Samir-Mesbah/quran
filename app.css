@@ -267,8 +267,8 @@ select{appearance:none;padding-inline-end:26px;background-image:linear-gradient(
   background:linear-gradient(180deg,rgba(7,35,29,.72),rgba(7,35,29,.98) 55%);
   backdrop-filter:blur(12px);border-top:1px solid var(--line);
 }
-.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;color:#7d968f;font-size:10.5px;border-radius:12px}
-.tab svg{width:21px;height:21px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 1px;color:#7d968f;font-size:10px;border-radius:12px}
+.tab svg{width:20px;height:20px}
 .tab.on{color:var(--gold2)}
 .tab.on svg{stroke-width:2}
 
@@ -277,3 +277,29 @@ select{appearance:none;padding-inline-end:26px;background-image:linear-gradient(
   .tabs{max-width:760px;margin:0 auto;border-radius:20px 20px 0 0}
   .mushaf{font-size:calc(var(--qsize,26px) + 3px)}
 }
+
+/* ---------- tajweed guide ---------- */
+.gsec{margin:20px 0 6px}
+.gsec-h{margin:0 0 3px;font-size:15px;color:var(--gold2);font-weight:700}
+.gsec-s{margin:0 0 10px;font-size:11.5px;color:var(--muted);line-height:1.75}
+.rule{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.rule summary{display:flex;align-items:center;gap:9px;padding:13px 14px;cursor:pointer;list-style:none}
+.rule summary::-webkit-details-marker{display:none}
+.rule-t{flex:1;font-size:14px;font-weight:600}
+.chev{color:var(--muted);font-size:18px;line-height:1;transition:transform .18s}
+.rule[open] .chev{transform:rotate(-90deg)}
+.rule-dot{width:10px;height:10px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.rule-dot.none{background:rgba(255,255,255,.20)}
+.rule-body{padding:0 14px 14px;border-top:1px solid rgba(220,187,112,.10)}
+.rule-def{margin:11px 0 7px;font-size:13.5px;line-height:1.9;color:var(--cream)}
+.rule-how{margin:0 0 11px;font-size:12.5px;line-height:1.9;color:var(--muted)}
+.rule-how b{color:var(--gold2);font-weight:600}
+.rule-ex{display:flex;flex-direction:column;gap:7px}
+.ex{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-align:right;width:100%}
+.ex:active{background:rgba(220,187,112,.10)}
+.ex-w{font-size:15px;font-weight:700;color:var(--gold2)}
+.ex-r{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.ex-n{font-size:11px;color:var(--muted);width:100%}
+.ayah.flash{animation:flashAyah 1.4s ease}
+@keyframes flashAyah{0%,60%{background:rgba(220,187,112,.20)}100%{background:rgba(220,187,112,.10)}}
+@media (max-width:360px){ .tab{font-size:9px} .tab svg{width:18px;height:18px} }

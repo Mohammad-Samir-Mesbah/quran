@@ -1,9 +1,9 @@
 /* رِفقة — service worker: offline shell + cached mushaf text + cached audio */
-const VER = 'hifz-v5';
+const VER = 'hifz-v6';
 const SHELL = [
   './', './index.html', './app.css', './manifest.webmanifest',
   './js/app.js', './js/store.js', './js/quran.js', './js/tajweed.js', './js/dom.js',
-  './js/ui.js', './js/mushaf.js', './js/tasmi3.js', './js/settings.js',
+  './js/ui.js', './js/mushaf.js', './js/tasmi3.js', './js/settings.js', './js/tajweed-guide.js',
   './fonts/amiri-quran.woff2', './data/meta.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/favicon-32.png'
 ];
